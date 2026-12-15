@@ -25,6 +25,19 @@ This repository distributes the **Simundis client pack**. It contains the packag
 
 **Keep the pack's versions together.** The checked-in manifest currently contains Fabric mod entries targeting the 26.3 line. Treat the distributed pack and manifest as the version reference; this page does not promise compatibility with a different Minecraft version, mod loader or independently upgraded mod set.
 
+## Verify the pack before launch
+
+For pack `1.1.13`, `modrinth.index.json` inside the archive requests Minecraft `26.3` and Fabric Loader `0.20.0`. Compare both values with the separate launcher instance you imported. On later releases, read the versions from the new archive.
+
+With Python 3 installed, run these checks from the repository root.
+
+```sh
+python -m zipfile -t Simundis.mrpack
+python -m zipfile -t basics.zip
+```
+
+Both archives should pass the integrity check. Check the selected instance, launch and connection separately before using a saved world.
+
 ## Install without disturbing an existing world
 
 Download the `.mrpack` artifact and import it as a **separate launcher instance**. Review the launcher's requested game and loader versions, let it obtain the declared dependencies, then launch the new instance. Keep existing saves and custom configurations backed up before replacing or migrating another instance.
